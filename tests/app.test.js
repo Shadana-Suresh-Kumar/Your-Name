@@ -4,6 +4,7 @@ const http = require("node:http");
 
 process.env.NODE_ENV = "test";
 const { loadConfig } = require("../src/config/env");
+const { disconnectDB } = require("../src/config/db");
 const createApp = require("../src/app");
 
 async function withServer(configOverrides, fn) {
@@ -20,6 +21,7 @@ async function withServer(configOverrides, fn) {
     await fn(baseUrl);
   } finally {
     await new Promise((resolve) => server.close(resolve));
+    await disconnectDB();
   }
 }
 
@@ -100,4 +102,25 @@ test("Invalid JSON payload returns 400 JSON error", async () => {
     assert.equal(json.success, false);
     assert.match(json.message, /Invalid JSON/i);
   });
+});
+
+test("createApp works when invoked directly as a Vercel (req, res) handler", async () => {
+  const server = http.createServer(createApp);
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  try {
+    const home = await fetch(`${baseUrl}/`);
+    assert.equal(home.status, 200);
+    const html = await home.text();
+    assert.match(html, /contactForm/);
+
+    const health = await fetch(`${baseUrl}/api/health`);
+    assert.equal(health.status, 200);
+    const healthJson = await health.json();
+    assert.equal(healthJson.success, true);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await disconnectDB();
+  }
 });
