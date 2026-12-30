@@ -2,12 +2,24 @@ const path = require("path");
 const express = require("express");
 const helmet = require("helmet");
 const { getConfig } = require("./config/env");
+const { connectDB } = require("./config/db");
 const { createApiLimiter } = require("./middleware/rateLimiter");
 const { createCorsMiddleware, requestLogger } = require("./middleware/security");
 const { errorHandler } = require("./middleware/errorHandler");
 const createApiRouter = require("./routes");
 
-function createApp(customConfig) {
+function isHttpRequest(value) {
+  return Boolean(
+    value &&
+      typeof value === "object" &&
+      typeof value.method === "string" &&
+      typeof value.url === "string" &&
+      value.headers &&
+      typeof value.headers === "object"
+  );
+}
+
+function buildApp(customConfig) {
   const config = customConfig || getConfig();
   const app = express();
   const publicDir = path.join(__dirname, "..", "public");
@@ -70,6 +82,60 @@ function createApp(customConfig) {
   app.use(errorHandler);
 
   return app;
+}
+
+function sendJson(res, statusCode, payload) {
+  if (typeof res.status === "function" && typeof res.json === "function") {
+    return res.status(statusCode).json(payload);
+  }
+  res.statusCode = statusCode;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  return res.end(JSON.stringify(payload));
+}
+
+let cachedRuntime = null;
+
+async function handleServerlessRequest(req, res) {
+  if (!cachedRuntime) {
+    try {
+      const config = getConfig();
+      cachedRuntime = { config, app: buildApp(config) };
+    } catch (error) {
+      console.error("[vercel] Configuration error:", error.message);
+      return sendJson(res, 500, {
+        success: false,
+        message: "Server configuration error. Check Vercel environment variables (MONGODB_URI)."
+      });
+    }
+  }
+
+  const { config, app } = cachedRuntime;
+  const reqUrl = req.url || "/";
+  const isApiRequest = reqUrl.startsWith("/api");
+  const isHealthCheck = reqUrl.startsWith("/api/health");
+
+  if (isApiRequest && config.mongodbUri) {
+    try {
+      await connectDB(config.mongodbUri);
+    } catch (error) {
+      console.error("[vercel] MongoDB connection failed:", error.message);
+      if (!isHealthCheck) {
+        return sendJson(res, 503, {
+          success: false,
+          message: "Database connection unavailable. Please try again shortly."
+        });
+      }
+    }
+  }
+
+  return app(req, res);
+}
+
+function createApp(customConfigOrReq, maybeRes) {
+  if (isHttpRequest(customConfigOrReq) && maybeRes) {
+    return handleServerlessRequest(customConfigOrReq, maybeRes);
+  }
+  return buildApp(customConfigOrReq);
 }
 
 module.exports = createApp;
