@@ -13,13 +13,22 @@ function init() {
   return { app: cachedApp, config: cachedConfig };
 }
 
+function sendJson(res, statusCode, payload) {
+  if (typeof res.status === "function" && typeof res.json === "function") {
+    return res.status(statusCode).json(payload);
+  }
+  res.statusCode = statusCode;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  return res.end(JSON.stringify(payload));
+}
+
 module.exports = async (req, res) => {
   let runtime;
   try {
     runtime = init();
   } catch (error) {
     console.error("[vercel] Configuration error:", error.message);
-    return res.status(500).json({
+    return sendJson(res, 500, {
       success: false,
       message: "Server configuration error. Check Vercel environment variables (MONGODB_URI)."
     });
@@ -36,7 +45,7 @@ module.exports = async (req, res) => {
     } catch (error) {
       console.error("[vercel] MongoDB connection failed:", error.message);
       if (!isHealthCheck) {
-        return res.status(503).json({
+        return sendJson(res, 503, {
           success: false,
           message: "Database connection unavailable. Please try again shortly."
         });
