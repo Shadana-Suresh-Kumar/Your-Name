@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full-stack personal portfolio website powered by Node.js, Express, and MongoDB." />
+  <meta name="theme-color" content="#0b0d14" />
+  <title>Portfolio | Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" id="navBrand">PORTFOLIO<span>.</span></a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroAvailability">AVAILABLE FOR OPPORTUNITIES</span>
+          </p>
+          <h1>
+            Hi, I'm <span id="heroName">Developer</span>.<br />
+            <span class="gradient-text" id="heroHeadline">I build for the web.</span>
+          </h1>
+          <p class="hero-description" id="heroBio">
+            Loading portfolio profile from the backend API…
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">
+              <span>Explore my work</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button secondary" href="#contact">Let's talk</a>
+            <a class="button ghost hidden" id="resumeLink" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Resume</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <p class="hero-location" id="heroLocation"></p>
+            <div class="social-links" id="heroSocials" aria-label="Social profiles"></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="code-card">
+            <div class="code-top">
+              <i></i><i></i><i></i>
+              <span>portfolio.js</span>
+            </div>
+            <pre id="codePreview"></pre>
+          </div>
+          <div class="floating-chip chip-one" id="chipRole">✦ Full-Stack</div>
+          <div class="floating-chip chip-two">&lt;/&gt; REST APIs</div>
+        </div>
+      </div>
+
+      <div class="container scroll-note" aria-hidden="true">
+        SCROLL TO EXPLORE <span>↓</span>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container narrow">
+        <p class="eyebrow">01 / ABOUT ME</p>
+        <h2>A little about <span class="gradient-text">myself.</span></h2>
+        <p class="section-lead" id="aboutBio">
+          Turning ideas into responsive, reliable web applications backed by clean APIs and structured databases.
+        </p>
+        <div class="about-stats" id="aboutStats">
+          <div class="stat-card">
+            <strong id="statProjects">--</strong>
+            <span>Projects built</span>
+          </div>
+          <div class="stat-card">
+            <strong id="statSkills">--</strong>
+            <span>Technologies</span>
+          </div>
+          <div class="stat-card">
+            <strong id="statHighlightValue">100%</strong>
+            <span id="statHighlightLabel">Responsive UI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">02 / MY TOOLKIT</p>
+            <h2>Skills &amp; <span class="gradient-text">technologies.</span></h2>
+            <p class="section-lead">Dynamically loaded from MongoDB via the REST API.</p>
+          </div>
+          <div class="filter-group" id="skillFilters" role="tablist" aria-label="Filter skills by category"></div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid" aria-live="polite">
+          <p class="muted">Loading skills…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03 / SELECTED WORK</p>
+            <h2>Things I've <span class="gradient-text">built.</span></h2>
+            <p class="section-lead">Explore featured projects, tech stacks, and architecture highlights.</p>
+          </div>
+          <div class="filter-group" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid" aria-live="polite">
+          <p class="muted">Loading projects…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">04 / GET IN TOUCH</p>
+          <h2>Have a project<br />in <span class="gradient-text">mind?</span></h2>
+          <p class="section-lead">
+            Send a message below. Submissions are validated on the server, stored securely in MongoDB, and forwarded via server-side email.
+          </p>
+          <a class="contact-email hidden" id="contactEmail" href="#">Contact me</a>
+          <div class="contact-socials social-links" id="contactSocials" aria-label="Contact links"></div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <!-- Honeypot field for bot filtering -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              required
+              placeholder="Enter your name"
+            />
+            <span class="field-error" id="error-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              required
+              placeholder="you@example.com"
+            />
+            <span class="field-error" id="error-email" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              minlength="3"
+              maxlength="120"
+              required
+              placeholder="What is this about?"
+            />
+            <span class="field-error" id="error-subject" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="message">Message</label>
+              <span class="char-counter" id="messageCounter">0 / 2000</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              minlength="10"
+              maxlength="2000"
+              required
+              placeholder="Tell me about your project or opportunity…"
+            ></textarea>
+            <span class="field-error" id="error-message" role="alert"></span>
+          </div>
+
+          <button class="button primary submit-button" id="submitButton" type="submit">
+            <span id="submitLabel">Send message</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home" id="footerBrand">PORTFOLIO<span>.</span></a>
+      <p id="footerCopy">Built with HTML, CSS, JavaScript, Express &amp; MongoDB.</p>
+      <a class="back-to-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-surface">
+      <div class="modal-head">
+        <span class="project-badge" id="modalCategory">Project</span>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">×</button>
+      </div>
+      <h3 id="modalTitle">Project Title</h3>
+      <p class="modal-desc" id="modalDescription"></p>
+      <div class="modal-highlights hidden" id="modalHighlightsWrap">
+        <h4>Key Highlights</h4>
+        <ul id="modalHighlights"></ul>
+      </div>
+      <div class="tags" id="modalTags"></div>
+      <div class="project-links modal-links" id="modalLinks"></div>
+    </div>
+  </dialog>
+</body>
+</html>
